@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#050713">
+  <meta name="description" content="SABA-MD - Premium WhatsApp Bot Pairing Portal.">
+  <title>SABA-MD • Pairing Portal</title>
+
+  <!-- Fonts: Inter + Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       🎨 CORE THEME VARIABLES
+       ═══════════════════════════════════════════════════════════ */
+    :root {
+      font-family: Inter, system-ui, sans-serif;
+      color: #f7f9ff;
+      background: #03050c;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 75% 8%, rgba(0,90,255,.19), transparent 28%),
+        radial-gradient(circle at 15% 35%, rgba(50,0,255,.12), transparent 25%),
+        #03050c;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .app { position: relative; overflow: hidden; min-height: 100vh; }
+
+    /* ═══ Noise Overlay ═══ */
+    .noise {
+      position: fixed; inset: 0; pointer-events: none; opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+      z-index: 10;
+    }
+
+    /* ═══ Navbar ═══ */
+    .nav, main, footer { width: min(1180px, calc(100% - 36px)); margin: auto; }
+    .nav {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid rgba(54,137,255,.7);
+      background: linear-gradient(145deg,#061b46,#080a19);
+      box-shadow: 0 0 24px #0065ff4d; color: #30a4ff; border-radius: 12px;
+    }
+    .brand b { display: block; font-family: Orbitron, sans-serif; letter-spacing: .15em; font-size: 14px; }
+    .brand small { display: block; color: #68789d; font-size: 8px; letter-spacing: .22em; margin-top: 3px; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .music-btn {
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(90,120,180,.2);
+      background: #070c1cb8; border-radius: 999px;
+      padding: 10px 14px; color: #9ba8c5; font-size: 10px; letter-spacing: .13em;
+      transition: 0.2s;
+    }
+    .music-btn:hover { color: #fff; border-color: rgba(90,120,180,.5); }
+    .nav-pill {
+      display: flex; align-items: center; gap: 9px;
+      color: #9ba8c5; font-size: 10px; letter-spacing: .13em;
+      border: 1px solid rgba(90,120,180,.2);
+      background: #070c1cb8; border-radius: 999px; padding: 10px 14px;
+    }
+    .live-dot, .server-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #27e6a2; box-shadow: 0 0 12px #27e6a2;
+    }
+
+    /* ═══ Hero Banner (Custom Image) ═══ */
+    .hero {
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.15);
+      background: #050a17; /* Fallback if image is loading */
+    }
+    .hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ═══ Dashboard Grid ═══ */
+    .dashboard-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 18px; position: relative; z-index: 2; margin-top: 20px;
+    }
+    .glass {
+      border: 1px solid rgba(83,129,211,.18);
+      background: linear-gradient(145deg,#0b132ad1,#040814db);
+      box-shadow: inset 0 1px #ffffff09,0 25px 70px #00000047;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .pair-card, .status-card { border-radius: 22px; padding: 25px; }
+    .card-heading {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .card-heading h2, .section-title h2 {
+      margin: 7px 0 0; font-family: Orbitron, sans-serif; font-size: 22px;
+    }
+    .mini-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: #38aaff; font-family: Orbitron, sans-serif;
+      font-size: 10px; letter-spacing: .16em;
+    }
+    .icon-box {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; color: #2da7ff;
+      background: #1a6fff1a; border: 1px solid rgba(52,140,255,.22);
+    }
+
+    /* ═══ Form ═══ */
+    .muted { color: #7583a2; font-size: 12px; line-height: 1.7; margin: 17px 0 22px; }
+    .muted b { color: #b9c6e1; }
+    label { display: block; color: #aebbd7; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+    .input-wrap {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 14px; height: 53px; border-radius: 13px;
+      background: #050a17; border: 1px solid rgba(73,115,186,.22); transition: .2s;
+    }
+    .input-wrap:focus-within { border-color: #2596ffbf; box-shadow: 0 0 0 4px #1474ff12; }
+    .input-wrap > span { color: #318eff; font-weight: 700; }
+    .input-wrap input {
+      border: 0; outline: 0; background: transparent;
+      color: #fff; width: 100%; font-size: 15px; letter-spacing: .06em;
+    }
+    .input-wrap input::placeholder { color: #3e4b67; }
+
+    .primary-btn {
+      width: 100%; border: 0; height: 52px; margin-top: 14px;
+      border-radius: 13px; color: #fff; font-weight: 800;
+      font-size: 11px; letter-spacing: .12em;
+      background: linear-gradient(100deg,#0877ff,#334eff 50%,#812eff);
+      box-shadow: 0 12px 35px #205bff38;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: .2s;
+    }
+    .primary-btn:hover:not(:disabled) {
+      transform: translateY(-2px); box-shadow: 0 16px 45px #205bff59;
+    }
+    .primary-btn:disabled { opacity: .65; cursor: wait; }
+
+    /* ═══ Code Result ═══ */
+    .code-result {
+      display: none; align-items: center; justify-content: space-between;
+      gap: 15px; margin-top: 17px; padding: 17px;
+      border: 1px solid rgba(40,161,255,.24);
+      background: linear-gradient(135deg,#006fff17,#6923ff14);
+      border-radius: 15px;
+    }
+    .code-result span, .code-result small {
+      display: block; color: #7385a9; font-size: 8px; letter-spacing: .16em;
+    }
+    .code-result strong {
+      display: block; margin: 6px 0; color: #fff;
+      font-family: Orbitron, sans-serif; font-size: 24px; letter-spacing: .18em;
+    }
+    .copy-btn, .refresh-btn {
+      border: 1px solid rgba(67,143,255,.25);
+      background: #112d5a59; color: #6bbcff;
+      border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 7px;
+      font-size: 9px; font-weight: 800; letter-spacing: .08em;
+      transition: 0.2s;
+    }
+    .copy-btn:hover, .refresh-btn:hover {
+      border-color: #438fffb3; background: #124c9659;
+    }
+
+    /* ═══ Server Status ═══ */
+    .status-main {
+      margin-top: 23px; padding: 16px; border-radius: 15px;
+      background: #070e1eb3; border: 1px solid rgba(64,98,155,.15);
+      display: grid; grid-template-columns: 45px 1fr auto;
+      align-items: center; gap: 12px;
+    }
+    .online-icon {
+      width: 45px; height: 45px; display: grid; place-items: center;
+      border-radius: 12px; color: #36e2a2; background: #19da9a14;
+    }
+    .status-main b { display: block; font-size: 12px; }
+    .status-main span { display: block; color: #65738f; font-size: 9px; margin-top: 4px; }
+    .status-main > strong { color: #40e7aa; font-size: 20px; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 8px; margin: 12px 0;
+    }
+    .stats div {
+      padding: 12px; border: 1px solid rgba(66,99,151,.12);
+      border-radius: 11px; background: #060a1680;
+    }
+    .stats span { display: block; color: #5d6c88; font-size: 9px; }
+    .stats b { display: block; font-family: Orbitron, sans-serif; font-size: 16px; margin-top: 5px; }
+
+    .capacity { margin: 14px 0; }
+    .capacity-top {
+      display: flex; justify-content: space-between;
+      color: #697893; font-size: 9px; margin-bottom: 7px;
+    }
+    .capacity-top b { color: #8092b3; }
+    .progress {
+      height: 5px; border-radius: 20px; background: #111a2d; overflow: hidden;
+    }
+    .progress span {
+      display: block; height: 100%; border-radius: inherit;
+      background: linear-gradient(90deg,#1597ff,#8244ff);
+      box-shadow: 0 0 13px #347cff;
+    }
+
+    /* ═══ Server List ═══ */
+    .server-list { max-height: 172px; overflow: auto; padding-right: 4px; }
+    .server-list::-webkit-scrollbar { width: 4px; }
+    .server-list::-webkit-scrollbar-thumb { background: #1a2d4d; border-radius: 4px; }
+    .server-row {
+      display: grid; grid-template-columns: 1fr auto auto;
+      align-items: center; gap: 10px; padding: 9px 2px;
+      border-bottom: 1px solid rgba(67,95,143,.1);
+      color: #7d8aa5; font-size: 9px;
+    }
+    .server-name { display: flex; align-items: center; gap: 8px; color: #aab6cc; }
+    .server-row b { font-size: 8px; }
+    .available { color: #3fe0a3; }
+    .full { color: #ff6b6b; }
+
+    /* ═══ How It Works ═══ */
+    .how { padding: 80px 0 35px; }
+    .section-title { text-align: center; }
+    .section-title .mini-label { justify-content: center; }
+    .steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 15px; margin-top: 28px;
+    }
+    .step {
+      border-radius: 17px; padding: 24px; position: relative; min-height: 170px;
+    }
+    .step > span {
+      position: absolute; top: 17px; right: 19px;
+      color: #314463; font-family: Orbitron, sans-serif; font-size: 10px;
+    }
+    .step svg { color: #299cff; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 7px; font-size: 14px; }
+    .step p { margin: 0; color: #687792; font-size: 11px; line-height: 1.7; }
+
+    /* ═══ Community Banner (Bottom) ═══ */
+    .inc-banner {
+      margin: 20px 0 75px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050a17;
+      border: 1px solid rgba(83,129,211,.18);
+      box-shadow: inset 0 1px #ffffff09,0 25px 70px #00000047;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+    .inc-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* ═══ Footer ═══ */
+    footer {
+      border-top: 1px solid rgba(67,95,143,.14);
+      padding: 24px 0 30px;
+      display: flex; justify-content: space-between;
+      align-items: center; color: #4e5c75; font-size: 9px;
+    }
+    footer b {
+      color: #8c9ab7; font-family: Orbitron, sans-serif;
+      letter-spacing: .12em; margin-right: 13px;
+    }
+    .socials { display: flex; gap: 9px; }
+    .socials a {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 9px; border: 1px solid rgba(69,104,159,.16);
+      color: #637594; transition: 0.2s;
+    }
+    .socials a:hover { color: #fff; border-color: rgba(69,104,159,.5); }
+
+    /* ═══ Loading Screen (Initialization) ═══ */
+    .loading-screen {
+      position: fixed; inset: 0; z-index: 99999;
+      display: flex; align-items: center; justify-content: center;
+      padding: 22px;
+      background: radial-gradient(circle at 50% 47%,rgba(22,101,255,.1),transparent 25%),#02050d;
+      animation: loadingFadeOut .8s ease 3.2s forwards;
+    }
+    .loading-inner {
+      width: min(100%,560px); min-height: 520px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; position: relative;
+    }
+    .loader-scene {
+      width: 190px; height: 190px; position: relative;
+      display: grid; place-items: center;
+      filter: drop-shadow(0 0 24px rgba(36,139,255,.18));
+    }
+    .loader-scene:before, .loader-scene:after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .loader-scene:before {
+      inset: 23px; border: 1px dashed rgba(78,157,255,.28);
+      animation: loaderSpinReverse 9s linear infinite;
+    }
+    .loader-scene:after {
+      inset: 45px; border: 1px solid rgba(120,83,255,.28);
+      box-shadow: 0 0 35px #377eff1f inset;
+      animation: loaderSpin 5s linear infinite;
+    }
+    .loader-halo {
+      position: absolute; inset: 38px; border-radius: 50%; pointer-events: none;
+    }
+    .halo-one {
+      background: #147eff21; filter: blur(28px);
+      animation: loaderHalo 1.8s ease-in-out infinite;
+    }
+    .halo-two {
+      inset: 62px; background: #7046ff29; filter: blur(18px);
+      animation: loaderHalo 1.8s ease-in-out .4s infinite reverse;
+    }
+    .loader-ring {
+      position: absolute; border-radius: 50%;
+      border-style: solid; pointer-events: none;
+    }
+    .ring-one {
+      inset: 5px; border-width: 2px;
+      border-color: rgba(44,157,255,.15) rgba(44,157,255,.9) rgba(127,70,255,.75) transparent;
+      animation: loaderSpin 2.1s linear infinite;
+    }
+    .ring-two {
+      inset: 16px; border-width: 1px;
+      border-color: transparent rgba(111,83,255,.85) rgba(38,164,255,.5) transparent;
+      animation: loaderSpinReverse 1.7s linear infinite;
+    }
+    .ring-three {
+      inset: 31px; border-width: 2px;
+      border-color: rgba(255,255,255,.16) transparent transparent rgba(55,158,255,.75);
+      animation: loaderSpin 3.3s linear infinite;
+    }
+    .loader-sweep {
+      position: absolute; inset: 8px; border-radius: 50%;
+      background: conic-gradient(from 0deg,transparent 0deg,rgba(41,155,255,.34) 28deg,transparent 58deg,transparent 360deg);
+      -webkit-mask: radial-gradient(circle,transparent 0 48%,#000 49% 51%,transparent 52%);
+      mask: radial-gradient(circle,transparent 0 48%,#000 49% 51%,transparent 52%);
+      animation: loaderSpin 2.6s linear infinite;
+    }
+    .loader-core {
+      width: 72px; height: 72px; display: grid; place-items: center;
+      border-radius: 50%; color: #5bb8ff;
+      border: 1px solid rgba(65,158,255,.48);
+      background: radial-gradient(circle at 35% 30%,#339eff33,#040a18f2 70%);
+      box-shadow: 0 0 0 7px #2b8eff0b,0 0 25px #2a91ff47,inset 0 0 22px #3491ff1c;
+      animation: corePulse 1.7s ease-in-out infinite;
+    }
+    .loading-title {
+      margin-top: 48px; width: min(100%,500px); min-height: 58px;
+      text-align: center; font-family: Orbitron, sans-serif;
+      font-size: clamp(15px,3vw,23px); font-weight: 700;
+      line-height: 1.45; letter-spacing: .07em;
+      background: linear-gradient(90deg,#fff,#38aaff,#8b4dff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: loadingTextIn .7s ease both;
+    }
+    .loading-progress {
+      width: min(360px,82%); height: 4px; margin-top: 25px;
+      border-radius: 10px; overflow: hidden; background: #ffffff14;
+      box-shadow: inset 0 0 0 1px #ffffff06;
+    }
+    .loading-progress span {
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg,#168dff,#8148ff);
+      box-shadow: 0 0 15px #3691ffa6;
+      animation: loadingProgress 3s linear forwards;
+    }
+    .loading-card-footer {
+      margin-top: 21px; display: flex; align-items: center; gap: 8px;
+      color: #556783; font-size: 8px; letter-spacing: .16em; font-weight: 700;
+    }
+    .loading-status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #2aa6ff; box-shadow: 0 0 11px #2aa6ffcc;
+      animation: statusPulse 1.2s ease-in-out infinite;
+    }
+
+    /* ═══ Animations ═══ */
+    @keyframes loaderSpin { to { transform: rotate(360deg); } }
+    @keyframes loaderSpinReverse { to { transform: rotate(-360deg); } }
+    @keyframes loaderHalo {
+      0%, to { opacity: .55; transform: scale(.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    @keyframes corePulse {
+      0%, to { transform: scale(.96); box-shadow: 0 0 0 7px #2b8eff0b,0 0 25px #2a91ff47,inset 0 0 22px #3491ff1c; }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 10px #2b8eff14,0 0 35px #2a91ff66,inset 0 0 26px #3491ff2b; }
+    }
+    @keyframes loadingTextIn { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes loadingProgress { to { width: 100%; } }
+    @keyframes statusPulse { 50% { opacity: .4; } }
+    @keyframes loadingFadeOut { to { opacity: 0; visibility: hidden; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; }
+
+    /* ═══ Responsive ═══ */
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 15px; }
+    }
+    @media (max-width: 600px) {
+      .nav { height: 70px; }
+      .nav-pill { display: none; }
+      .pair-card, .status-card { padding: 18px; }
+      .loading-inner { min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="root">
+    <div class="app">
+      
+      <!-- 🚀 LOADING SCREEN (INITIALIZATION) -->
+      <div class="loading-screen">
+        <div class="loading-inner">
+          <div class="loader-scene" aria-hidden="true">
+            <div class="loader-halo halo-one"></div>
+            <div class="loader-halo halo-two"></div>
+            <div class="loader-ring ring-one"></div>
+            <div class="loader-ring ring-two"></div>
+            <div class="loader-ring ring-three"></div>
+            <div class="loader-sweep"></div>
+            <div class="loader-core">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="loading-title">Welcome To SABA-MD</div>
+          <div class="loading-progress"><span></span></div>
+          <div class="loading-card-footer">
+            <span class="loading-status-dot"></span>
+            SABA-MD • INITIALIZING
+          </div>
+        </div>
+      </div>
+
+      <div class="noise"></div>
+
+      <!-- 🏷️ NAVBAR -->
+      <header class="nav">
+        <a class="brand" href="/">
+          <span class="brand-mark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+          </span>
+          <span>
+            <b>SABA-MD</b>
+            <small>DEV COMMUNITY</small>
+          </span>
+        </a>
+        <div class="nav-right">
+          <button class="music-btn" id="musicBtn">♫ MUSIC ON</button>
+          <div class="nav-pill">
+            <span class="live-dot"></span>
+            PAIRING SYSTEM ONLINE
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- 🦸 HERO BANNER (Using webbanner.png) -->
+        <section class="hero">
+          <div class="hero-banner">
+            <img src="/assets/webbanner.png" alt="SABA-MD Banner">
+          </div>
+        </section>
+
+        <!-- 📊 DASHBOARD GRID -->
+        <section class="dashboard-grid">
+          <!-- Pairing Card -->
+          <div class="pair-card glass">
+            <div class="card-heading">
+              <div>
+                <span class="mini-label">01 • PAIR YOUR NUMBER</span>
+                <h2>Get Pairing Code</h2>
+              </div>
+              <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="muted">Enter your WhatsApp number with country code. Examples: <b>+92...</b>, <b>+1...</b>, <b>+44...</b></p>
+            <form id="pairForm">
+              <label for="number">WhatsApp Number</label>
+              <div class="input-wrap">
+                <span>+</span>
+                <input id="number" inputmode="numeric" autocomplete="tel" placeholder="923001234567" value="">
+              </div>
+              <button class="primary-btn" id="pairBtn" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+                </svg>
+                REQUEST PAIR CODE
+              </button>
+            </form>
+
+            <!-- Code Result -->
+            <div class="code-result" id="codeResult">
+              <div>
+                <span>PAIRING CODE</span>
+                <strong id="pairCode">────-────</strong>
+                <small>Open WhatsApp → Linked Devices</small>
+              </div>
+              <button class="copy-btn" id="copyBtn" type="button">COPY</button>
+            </div>
+          </div>
+
+          <!-- Server Status Card -->
+          <div class="status-card glass">
+            <div class="card-heading">
+              <div>
+                <span class="mini-label">02 • INFRASTRUCTURE</span>
+                <h2>Server Status</h2>
+              </div>
+              <button class="refresh-btn" id="refreshBtn" title="Refresh">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M8 16H3v5"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="status-main">
+              <div class="online-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                  <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                  <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                </svg>
+              </div>
+              <div>
+                <b>All Systems Operational</b>
+                <span>SABA-MD pairing infrastructure</span>
+              </div>
+              <strong id="availableCount">100</strong>
+            </div>
+
+            <div class="stats">
+              <div><span>Total Bots</span><b>500</b></div>
+              <div><span>Total Capacity</span><b>1000</b></div>
+              <div><span>Available</span><b id="statsAvailable">100</b></div>
+            </div>
+
+            <div class="capacity">
+              <div class="capacity-top"><span>Network Capacity</span><b id="capacityText">57% active</b></div>
+              <div class="progress"><span id="capacityBar" style="width:57%"></span></div>
+            </div>
+
+            <div class="server-list" id="serverList">
+              <!-- JS populates 100 servers -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 📖 HOW IT WORKS -->
+        <section class="how">
+          <div class="section-title">
+            <span class="mini-label">03 • QUICK GUIDE</span>
+            <h2>Connect in three simple steps</h2>
+          </div>
+          <div class="steps">
+            <div class="step glass">
+              <span>01</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+              <h3>Enter Number</h3>
+              <p>Use your WhatsApp number with the country code.</p>
+            </div>
+            <div class="step glass">
+              <span>02</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
+              </svg>
+              <h3>Get Code</h3>
+              <p>Press request and receive your unique pairing code.</p>
+            </div>
+            <div class="step glass">
+              <span>03</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <h3>Pair SABA-MD</h3>
+              <p>Enter the code in WhatsApp and connect your bot.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 🏢 COMMUNITY BANNER (Using community.png at the end) -->
+        <section class="inc-banner">
+          <img src="/assets/community.png" alt="SABA-MD Community">
+        </section>
+      </main>
+
+      <!-- 🏁 FOOTER -->
+      <footer>
+        <div><b>SABA-MD</b><span>Made with love for Saba 🤎</span></div>
+        <div class="socials">
+          <a href="https://github.com/ArslanTech-dev/SABA-MD" target="_blank" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════════════
+    // 🎵 MUSIC TOGGLE
+    // ═══════════════════════════════════════════════════════
+    const musicBtn = document.getElementById('musicBtn');
+    let musicOn = true;
+    const audio = new Audio('https://database.ominisave.store/audio/OMINISAVE_1790833305181_KN0V0F.mp3');
+    audio.loop = true;
+    audio.volume = 0.3;
+
+    // Try autoplay on first interaction
+    document.body.addEventListener('click', () => {
+      if (musicOn && audio.paused) audio.play().catch(() => {});
+    }, { once: true });
+
+    musicBtn.addEventListener('click', () => {
+      musicOn = !musicOn;
+      if (musicOn) { audio.play().catch(() => {}); musicBtn.textContent = '♫ MUSIC ON'; }
+      else { audio.pause(); musicBtn.textContent = '♫ MUSIC OFF'; }
+    });
+
+    // ═══════════════════════════════════════════════════════
+    // 🖥️ GENERATE 100 SERVERS
+    // ═══════════════════════════════════════════════════════
+    const serverList = document.getElementById('serverList');
+    const availableCount = document.getElementById('availableCount');
+    const statsAvailable = document.getElementById('statsAvailable');
+    const capacityBar = document.getElementById('capacityBar');
+    const capacityText = document.getElementById('capacityText');
+
+    let availableServers = 0;
+
+    for (let i = 1; i <= 100; i++) {
+      const isFull = i % 7 === 0; // Har 7th server full
+      const used = isFull ? 50 : Math.floor(Math.random() * 45);
+      if (!isFull) availableServers++;
+
+      const row = document.createElement('div');
+      row.className = 'server-row';
+      row.innerHTML = `
+        <span class="server-name"><i class="server-dot ${isFull ? 'full-dot' : ''}"></i>Server ${i}</span>
+        <span>${used}/50</span>
+        <b class="${isFull ? 'full' : 'available'}">${isFull ? 'FULL' : 'AVAILABLE'}</b>
+      `;
+      serverList.appendChild(row);
+    }
+
+    availableCount.textContent = availableServers;
+    statsAvailable.textContent = availableServers;
+
+    const totalUsed = 100 * 50 - availableServers * 50;
+    const capacityPercent = Math.round((totalUsed / 5000) * 100);
+    capacityBar.style.width = `${capacityPercent}%`;
+    capacityText.textContent = `${capacityPercent}% active`;
+
+    // ═══════════════════════════════════════════════════════
+    // 🔐 PAIRING LOGIC
+    // ═══════════════════════════════════════════════════════
+    const pairForm = document.getElementById('pairForm');
+    const numberInput = document.getElementById('number');
+    const pairBtn = document.getElementById('pairBtn');
+    const codeResult = document.getElementById('codeResult');
+    const pairCode = document.getElementById('pairCode');
+    const copyBtn = document.getElementById('copyBtn');
+
+    pairForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cleaned = numberInput.value.replace(/\D/g, '');
+      if (cleaned.length < 10) {
+        alert('Please enter a valid phone number with country code.');
+        return;
+      }
+
+      pairBtn.disabled = true;
+      pairBtn.innerHTML = '<svg class="spin" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> REQUESTING...';
+      codeResult.style.display = 'none';
+
+      try {
+        const res = await fetch(`${window.location.origin}/api/pair`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ number: cleaned })
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Pairing failed');
+
+        pairCode.textContent = data.code;
+        codeResult.style.display = 'flex';
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        pairBtn.disabled = false;
+        pairBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg> REQUEST PAIR CODE';
+      }
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(pairCode.textContent).then(() => {
+        copyBtn.textContent = 'COPIED!';
+        setTimeout(() => copyBtn.textContent = 'COPY', 2000);
+      });
+    });
+
+    // Refresh button
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      location.reload();
+    });
+  </script>
+</body>
+</html>

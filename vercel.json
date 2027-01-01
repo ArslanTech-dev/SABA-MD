@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "arslan-mdx-frontend",
+  "framework": null,
+  "outputDirectory": "public",
+  "installCommand": "echo \"Skipping install\"",
+  "buildCommand": "echo \"Skipping build\"",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ]
+}

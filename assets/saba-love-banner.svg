@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 650" role="img" aria-labelledby="title description">
+  <title id="title">SABA-MD, made with love for Saba</title>
+  <desc id="description">A warm rose and cocoa banner with a heart and a loving dedication.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b1119"/>
+      <stop offset=".52" stop-color="#432433"/>
+      <stop offset="1" stop-color="#21151b"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffdce5"/>
+      <stop offset="1" stop-color="#d47a98"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e79bb1" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#e79bb1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="650" rx="38" fill="url(#background)"/>
+  <circle cx="1280" cy="210" r="430" fill="url(#glow)"/>
+  <circle cx="300" cy="510" r="400" fill="url(#glow)" opacity=".55"/>
+  <path d="M1295 112c-43-56-133-33-133 41 0 80 133 152 133 152s133-72 133-152c0-74-90-97-133-41Z" fill="url(#heart)" opacity=".9"/>
+  <path d="M232 157c-18-23-56-14-56 17 0 34 56 65 56 65s56-31 56-65c0-31-38-40-56-17Z" fill="#e9a7ba" opacity=".38"/>
+  <path d="M1365 460c-15-20-48-12-48 15 0 28 48 56 48 56s48-28 48-56c0-27-33-35-48-15Z" fill="#e9a7ba" opacity=".3"/>
+  <text x="120" y="286" fill="#f3b8c8" font-family="Georgia,serif" font-size="27" letter-spacing="9">A LITTLE BOT, A LOT OF LOVE</text>
+  <text x="112" y="395" fill="#fff5f7" font-family="Arial,sans-serif" font-size="96" font-weight="700" letter-spacing="4">SABA-MD</text>
+  <text x="120" y="462" fill="#f3d9df" font-family="Georgia,serif" font-size="32">Made by Arslan for Saba, his Browny 🤎</text>
+  <path d="M120 510h520" stroke="#e6a3b7" stroke-opacity=".55" stroke-width="2"/>
+  <text x="120" y="565" fill="#d2aeba" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">YOUR WHATSAPP, WITH A LITTLE MORE HEART</text>
+</svg>

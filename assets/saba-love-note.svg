@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" role="img" aria-labelledby="title description">
+  <title id="title">A little love note for Saba</title>
+  <desc id="description">A warm reminder that SABA-MD was made with love for Saba, Arslan's Browny.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3d2430"/>
+      <stop offset="1" stop-color="#21151b"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffe4ea"/>
+      <stop offset="1" stop-color="#d77d98"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="500" rx="34" fill="url(#paper)"/>
+  <path d="M250 145c-34-44-104-26-104 32 0 63 104 119 104 119s104-56 104-119c0-58-70-76-104-32Z" fill="url(#heart)"/>
+  <text x="430" y="205" fill="#f5bdcb" font-family="Arial,sans-serif" font-size="25" letter-spacing="8">A NOTE FROM THE HEART</text>
+  <text x="430" y="275" fill="#fff5f7" font-family="Georgia,serif" font-size="43">For Saba, my Browny —</text>
+  <text x="430" y="338" fill="#edd3da" font-family="Georgia,serif" font-size="30">may every little thing remind you that you are loved. 🤎</text>
+  <text x="430" y="405" fill="#d99aae" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">WITH LOVE, ARSLAN &amp; SABA-MD</text>
+</svg>

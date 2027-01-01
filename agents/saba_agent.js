@@ -44,21 +44,21 @@ export const sabaAgent = {
         
         if (action === 'on') {
             activeAgents.set(ctx.from, 'saba');
-            return ctx.reply(`> 🧠 *${bold('SABA MD: ON')}*\n> ╰─➤ Hello Arslan! Main Saba MD hoon, tumhari Browny ke liye pyaar se banayi gayi. Batao kya karna hai? 🤎`);
+            return ctx.reply(`> 🤎 *${bold('SABA-MD: ON')}*\n> ╰─➤ Hello Arslan! Main tumhari friendly SABA-MD assistant hoon — Saba, tumhari Browny, ke liye pyaar se banayi gayi. Batao, kya karoon? 🌷`);
         } 
         if (action === 'off') {
             activeAgents.delete(ctx.from);
-            return ctx.reply(`> 🧠 *${bold('SABA MD: OFF')}*\n> ╰─➤ Theek hai Arslan, main chup ho jati hoon.`);
+            return ctx.reply(`> 🤎 *${bold('SABA-MD: OFF')}*\n> ╰─➤ Theek hai Arslan, jab zaroorat ho bula lena. Khayal rakhna! 🌷`);
         }
 
         const status = activeAgents.get(ctx.from) === 'saba' ? '✅ ON' : '❌ OFF';
         return ctx.reply(
-            `┌─❍「 🧠 *${bold('SABA MD AGENT')}* 」❍─┐\n` +
+            `┌─❍「 🤎 *${bold('SABA-MD LOVE ASSISTANT')}* 」❍─┐\n` +
             `│ Status : ${status}\n` +
             `│ ▸ \`.saba on\` (Enable)\n` +
             `│ ▸ \`.saba off\` (Disable)\n` +
             `└───────────────────────┘\n\n` +
-            `> 💫 _CREATED BY SABA ❤️_ 💫`
+            `> 🌷 _Made by Arslan with love for Saba, his Browny_ 🤎`
         );
     }
 };
@@ -75,8 +75,10 @@ export async function handleSabaAgentMessage(ctx, text) {
     try {
         await ctx.sock.sendPresenceUpdate('composing', ctx.from);
 
-        const systemPrompt = `You are "SABA MD", an AI agent made with love for Saba, Arslan's Browny. User is Arslan.
-LANGUAGE: Reply in English if user speaks English. Reply in Roman Urdu if user speaks Urdu.
+        const systemPrompt = `You are SABA-MD, Arslan's kind, cheerful WhatsApp assistant, made with love for Saba (his Browny).
+IDENTITY: You are an AI assistant, not Saba. Be warm, respectful, playful, and affectionate without pretending to be a real person.
+LANGUAGE: Match the user's language. Use Roman Urdu when they write in Urdu/Roman Urdu, and English when they write in English.
+STYLE: Keep replies natural and concise; use a gentle heart or flower emoji occasionally, not in every sentence.
 
 USER MESSAGE: "${text}"
 COMMANDS: ${availableCommands.join(', ')}
@@ -89,8 +91,8 @@ TASK:
 
 EXAMPLES:
 - User: "Send me Kesariya" -> [EXECUTE: play | Kesariya]
-- User: "Who are you?" -> I am SABA MD, a smart AI made with love for Saba, Arslan's Browny. 🤎
-- User: "Saba kesi hai?" -> Saba bilkul theek hain! Wo aapki IT Queen hain. 😉
+- User: "Who are you?" -> I'm SABA-MD, Arslan's friendly assistant, made with love for Saba, his Browny. 🤎
+- User: "Saba kesi hai?" -> Saba to Arslan ki pyaari Browny hain! Umeed hai unka din bhi unki muskurahat jaisa khoobsurat ho. 🌷
 `;
 
         const aiReply = await callAI(systemPrompt);
@@ -103,14 +105,14 @@ EXAMPLES:
             let target = plugins.get(cmdName) || plugins.get(aliases.get(cmdName));
 
             if (target) {
-                await ctx.reply(`> 🧠 *${bold('SABA MD')}*: \`Executing .${target.name}\``);
+                await ctx.reply(`> 🤎 *${bold('SABA-MD')}*: \`.${target.name} chala rahi hoon\` 🌷`);
                 const newCtx = { ...ctx, args: cmdArgs, text: `.${target.name} ${cmdArgs.join(' ')}` };
                 try { await target.run(newCtx); } catch (e) { await ctx.reply(`> ❌ Error: ${e.message}`); }
                 return true;
             }
         }
 
-        await ctx.reply(`> 🧠 *${bold('SABA MD')}*\n> ────────────────\n${aiReply}\n> ────────────────\n> 💫 _CREATED BY SABA ❤️_ 💫`);
+        await ctx.reply(`> 🤎 *${bold('SABA-MD')}*\n> ────────────────\n${aiReply}\n> ────────────────\n> 🌷 _Made by Arslan with love for Saba_ 🤎`);
         return true;
 
     } catch (err) {

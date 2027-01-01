@@ -21,16 +21,6 @@ const LOGO_PATH = path.join(__dirname, '..', 'assets', 'logo.png');
 const MENU_VERSION = '7.0.0 beta';
 const MENU_MODE = 'public';
 
-const getContextInfo = () => ({
-  forwardingScore: 999,
-  isForwarded: true,
-  forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363412450457588@newsletter',
-    newsletterName: 'SABA-MD',
-    serverMessageId: 143
-  }
-});
-
 // 🔤 Small-caps font (a-z). Digits/symbols same rahenge.
 const SC = {
   a: 'ᴀ', b: 'ʙ', c: 'ᴄ', d: 'ᴅ', e: 'ᴇ', f: 'ғ', g: 'ɢ', h: 'ʜ', i: 'ɪ', j: 'ᴊ',
@@ -86,10 +76,10 @@ function buildMenu(byFile, prefix) {
     sections.push(`╔═════ ⌈ *⚡ ${sc(title)}* ⌋ ═════✧\n${rows}\n╚══════════════════════✧`);
   }
 
-  const header = `❖ ── ✦ *${sc('arslan-mdx multi-device')}* ✦ ── ❖
+  const header = `❖ ── ✦ *${sc(`${CONFIG.BOT_NAME} multi-device`)}* ✦ ── ❖
 
-╔═════ ⌈ *👑 ${sc('user info')}* ⌋ ═════✧
-║ 🚀 *${sc('owner:')}* ${sc('arslan')}
+╔═════ ⌈ *🤎 ${sc('made with love for saba')}* ⌋ ═════✧
+║ 🚀 *${sc('owner:')}* ${sc(CONFIG.OWNER_NUMBER || 'Arslan')}
 ║ 📂 *${sc('commands:')}* ${total}
 ║ ⏱️ *${sc('runtime:')}* ${sc(formatUptime(process.uptime() * 1000))}
 ║ ⚡ *${sc('prefix:')}* [ ${prefix} ]
@@ -98,7 +88,7 @@ function buildMenu(byFile, prefix) {
 ╚══════════════════════✧`;
 
   const list = sections.join('\n\n');
-  const footer = `> 💫 _*© ${sc('powered by arslan-mdx')}*_`;
+  const footer = `> 🤎 _*${sc('made with love for saba, my browny')}*_`;
   return { header, list, footer };
 }
 
@@ -121,19 +111,18 @@ export const menu = {
         await ctx.send({
           image: fs.readFileSync(LOGO_PATH),
           caption,
-          mimetype: 'image/png',
-          contextInfo: getContextInfo()
+          mimetype: 'image/png'
         });
       } else {
-        await ctx.send({ text: caption, contextInfo: getContextInfo() });
+        await ctx.send({ text: caption });
       }
     } catch (err) {
       logger.error(`[MENU] Image send failed: ${err.message}`);
-      await ctx.send({ text: caption, contextInfo: getContextInfo() });
+      await ctx.send({ text: caption });
     }
 
     // Lamba menu ho to poori vertical list logo ke baad alag message mein
-    if (!fits) await ctx.send({ text: `${list}\n\n${footer}`, contextInfo: getContextInfo() });
+    if (!fits) await ctx.send({ text: `${list}\n\n${footer}` });
     await ctx.react('✅');
   }
 };
